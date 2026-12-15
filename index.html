@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1110">
 <meta name="description" content="HailGPT — an independent coding and knowledge assistant built from scratch.">
-<title>HailGPT v2.0 — Independent AI Project Agent</title>
+<title>HailGPT v2.2 — Independent AI Project Agent</title>
 <style>
 :root{color-scheme:dark;--bg:#0a100f;--panel:#101917;--panel2:#15211e;--panel3:#1b2b26;--line:#263b33;--text:#edf8f2;--muted:#94aaa0;--accent:#79e0b0;--accent2:#b4f4d1;--danger:#ff8d8d;--shadow:0 18px 55px #0007;--radius:18px}
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{background:radial-gradient(ellipse at 50% -20%,#1e4534 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}button,input,textarea,select{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}#app{height:100dvh;display:grid;grid-template-columns:274px minmax(0,1fr);max-width:1600px;margin:auto;border-inline:1px solid #1a2a24}
@@ -102,6 +102,21 @@ body.light .bubble .inline-code{background:#edf7f0;color:#235c3e;border-color:#c
 
 
 .media-research-facts{display:grid;grid-template-columns:1fr;gap:6px;margin-top:9px}
+/* v2.2 structured thinking + storyboard */
+.media-think-panel{border:1px solid #365d48;background:linear-gradient(145deg,#14271c,#0d1711);border-radius:12px;padding:11px;margin:10px 0}
+.media-think-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;font-weight:850;letter-spacing:.05em;color:#b7edc8}
+.media-think-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}
+.media-think-cell{border:1px solid #2c4736;background:#0b140e;border-radius:9px;padding:8px;min-width:0}
+.media-think-cell strong{display:block;color:#8fe2ad;font-size:9px;margin-bottom:4px;letter-spacing:.04em}
+.media-think-cell span{font-size:10px;line-height:1.45;color:#d0e3d5;overflow-wrap:anywhere}
+.media-think-timeline{display:grid;gap:6px;margin-top:9px}
+.media-think-beat{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:start;border-left:2px solid #477a58;padding:4px 0 4px 9px}
+.media-think-beat time{font:800 9px ui-monospace,monospace;color:#a5e7bd}
+.media-think-beat span{font-size:10px;line-height:1.45;color:#cbded0}
+.media-think-warning{margin-top:8px;font-size:9px;line-height:1.5;color:#e9cb8b}
+.media-think-ok{margin-top:8px;font-size:9px;line-height:1.5;color:#9dddb3}
+@media(max-width:560px){.media-think-grid{grid-template-columns:1fr}}
+
 .media-research-fact{border:1px solid #294638;background:#0a1510;border-radius:8px;padding:8px 9px;color:#c9ddcf;font-size:10px;line-height:1.5}
 .media-research-fact strong{display:block;color:#92e7b5;font-size:9px;letter-spacing:.04em;margin-bottom:3px}
 .media-coverage{margin-top:8px;display:grid;gap:6px}
@@ -182,7 +197,7 @@ body.light .bubble .inline-code{background:#edf7f0;color:#235c3e;border-color:#c
 
 <div class="overlay" id="mediaOverlay" role="dialog" aria-modal="true" aria-labelledby="mediaTitle">
   <div class="modal media-modal">
-    <div class="modal-head"><div><h2 id="mediaTitle">HailGPT Creative Studio · Motion Lab</h2><p class="modal-desc" style="margin:4px 0 0">Create 2D illustrations or 3D-style scenes, then animate subjects with scene-aware motion. Choose a look, composition, lighting, and render quality. Use Avoid to suppress unwanted elements.</p></div><button class="icon-btn" data-close="mediaOverlay" aria-label="Close Creative Studio">✕</button></div>
+    <div class="modal-head"><div><h2 id="mediaTitle">HailGPT Creative Studio · Motion Lab</h2><p class="modal-desc" style="margin:4px 0 0">Think through your prompt, research the subject, build a scene plan, then render 2D illustrations or 3D-style scenes and animate a multi-beat sequence. Use Avoid to suppress unwanted elements.</p></div><button class="icon-btn" data-close="mediaOverlay" aria-label="Close Creative Studio">✕</button></div>
     <div class="media-grid">
       <section class="media-controls">
         <span class="media-mode-pill">✦ HAILGPT LOCAL CREATIVE ENGINE · NO KEY</span>
@@ -202,10 +217,10 @@ body.light .bubble .inline-code{background:#edf7f0;color:#235c3e;border-color:#c
         </div>
         <div class="field media-motion-control"><label for="mediaMotionStrength">Video motion strength <strong id="mediaMotionValue">65%</strong></label><input id="mediaMotionStrength" type="range" min="0" max="100" step="5" value="65"></div>
         <div class="field"><label for="mediaMotionPreset">Subject animation</label><select id="mediaMotionPreset"><option value="auto" selected>Auto · Follow my prompt</option><option value="flight">Flight / hover</option><option value="flyby">Fly past camera</option><option value="dive">Dive / swoop</option><option value="attack">Attack / breathe energy</option><option value="walk">Walk cycle</option><option value="run">Run cycle</option><option value="drive">Drive / accelerate</option><option value="drift">Drift / turn</option><option value="orbit">Orbit / circle</option><option value="orbitAttack">Orbit + attack</option><option value="idle">Idle / breathing</option></select><div class="media-help">Controls the subject’s movement, not only the camera. Auto reads action words in your prompt.</div></div>
-        <div class="field"><label for="mediaFrameRate">Video frame rate</label><select id="mediaFrameRate"><option value="24" selected>24 fps · Cinematic</option><option value="30">30 fps · Smooth</option><option value="60">60 fps · Heavy</option></select></div>
+        <div class="field"><label for="mediaFrameRate">Video frame rate</label><select id="mediaFrameRate"><option value="12">12 fps · Mobile / faster</option><option value="24" selected>24 fps · Cinematic</option><option value="30">30 fps · Smooth</option><option value="60">60 fps · Heavy</option></select></div>
         <div class="media-audio-panel" style="border:1px solid var(--line);border-radius:13px;padding:12px;background:var(--panel2);margin:10px 0"><strong style="display:block;margin-bottom:8px">♫ Video audio</strong><div class="field"><label for="mediaAudioPreset">Generated soundtrack</label><select id="mediaAudioPreset"><option value="cinematic" selected>Cinematic ambience</option><option value="fantasy">Fantasy / magical</option><option value="scifi">Sci-fi electronic</option><option value="action">Action / energetic</option><option value="nature">Nature / atmosphere</option><option value="silent">Silent video</option></select></div><div class="field"><label for="mediaAudioVolume">Audio volume <strong id="mediaAudioVolumeValue">55%</strong></label><input id="mediaAudioVolume" type="range" min="0" max="100" step="5" value="55"></div><label style="display:flex;align-items:center;gap:8px;font-size:12px;margin-top:6px"><input id="mediaSoundEffects" type="checkbox" checked style="width:auto"> Include scene sound effects</label><div class="media-help">HailGPT synthesizes a soundtrack and optional effects locally with Web Audio. The audio track is mixed into the exported WebM. No audio API or downloaded sound pack is used.</div></div>
         <details class="media-advanced"><summary>Advanced prompt controls</summary><div class="field"><label for="mediaNegativePrompt">Avoid these elements</label><textarea id="mediaNegativePrompt" maxlength="300" rows="2" placeholder="e.g. text, watermark, extra limbs, blurry background"></textarea></div><div class="media-help">Negative prompts reduce matching elements in the procedural scene. They do not act like neural-model negative prompts.</div></details>
-        <div class="media-brief" id="mediaBrief" aria-live="polite">HailGPT will explain how it interpreted your prompt here.</div><div class="media-research" id="mediaResearchPanel"><div class="verify-head"><span>REFERENCE & PROMPT CHECK</span><span class="verify-state" id="mediaResearchState">Not checked yet</span></div><div class="media-research-status" id="mediaResearchStatus">Before rendering, HailGPT searches multiple public references, extracts subject-specific facts, builds a scene blueprint, and checks prompt coverage. References guide the checklist; they are not neural image conditioning.</div><div class="media-research-facts" id="mediaResearchFacts"></div><div class="media-coverage" id="mediaCoverage"></div><div class="verify-sources" id="mediaResearchSources"></div></div>
+        <div class="media-brief" id="mediaBrief" aria-live="polite">HailGPT will explain how it interpreted your prompt here.</div><div class="media-think-panel" id="mediaThinkPanel" aria-live="polite"><div class="media-think-head"><span>HAILGPT THINKING PLAN</span><span id="mediaThinkState">Waiting for prompt</span></div><div class="media-think-grid" id="mediaThinkGrid"><div class="media-think-cell"><strong>SUBJECT</strong><span>Describe a subject to begin.</span></div><div class="media-think-cell"><strong>SCENE</strong><span>Setting and spatial relationships will appear here.</span></div></div><div class="media-think-timeline" id="mediaThinkTimeline"></div><div class="media-think-ok" id="mediaThinkCoverage">The planner separates required details from optional styling.</div></div><div class="media-research" id="mediaResearchPanel"><div class="verify-head"><span>REFERENCE & PROMPT CHECK</span><span class="verify-state" id="mediaResearchState">Not checked yet</span></div><div class="media-research-status" id="mediaResearchStatus">Before rendering, HailGPT searches multiple public references, extracts subject-specific facts, builds a scene blueprint, and checks prompt coverage. References guide the checklist; they are not neural image conditioning.</div><div class="media-research-facts" id="mediaResearchFacts"></div><div class="media-coverage" id="mediaCoverage"></div><div class="verify-sources" id="mediaResearchSources"></div></div>
         <div class="media-actions"><button class="btn" id="enhanceMediaPromptBtn" type="button">✧ Improve prompt</button><button class="btn primary" id="generateImageBtn" type="button">✦ Create image</button><button class="btn" id="mediaVariationBtn" type="button">↻ New variation</button><button class="btn" id="generateVideoBtn" type="button">▶ Render video</button><button class="btn danger" id="stopVideoBtn" type="button" disabled>■ Stop</button></div><div class="field"><label for="mediaDuration">Video duration</label><select id="mediaDuration"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option></select></div><div class="notice">No API keys or subscriptions. HailGPT builds layered scenes locally with lighting, perspective, material texture, prompt-selected details, composition and motion. The optional video soundtrack and scene effects are synthesized locally by Web Audio; they are not recorded natural instruments or neural music generation. Ultra detail takes longer.</div>
         <div class="media-actions"><button class="btn" id="downloadImageBtn" type="button" disabled>↓ Download PNG</button><button class="btn" id="downloadVideoBtn" type="button" disabled>↓ Download WebM</button><button class="btn primary" id="saveGeneratedMediaBtn" type="button" disabled>＋ Save output to My Files</button></div>
         <div class="media-disclaimer">Independent local renderer: 2D illustration and procedural 3D-style / voxel perspective modes, layered depth, materials, lighting, parallax, and scene-aware animation. Video includes an optional locally synthesized soundtrack and scene effects. It is not a trained neural photorealistic image/video or music model. No paid AI APIs, API keys, subscriptions, or model downloads; optional subject reference checks use ordinary public web requests.</div>
@@ -1363,11 +1378,102 @@ function mediaAnimationDescription(scene,mode,dimension){
   return map[mode]||map.ambient;
 }
 function mediaRenderDimension(prompt,interpretation){const selected=$('mediaDimension')?.value||'auto';if(selected!=='auto')return selected;if(mediaHas(prompt,'voxel','minecraft','3d','three dimensional','three dimensional render','low poly 3d','blender render','unreal engine','isometric 3d'))return '3d';return interpretation?.scene==='mythical'&&mediaHas(prompt,'ender dragon','dragon')?'3d':'2d'}
+function mediaExtractSpatialRelations(prompt){
+  const raw=String(prompt||'');
+  const patterns=[
+    ['on top of',/\b(?:on top of|atop)\s+([^,.;]+)/i],['on',/\bon\s+(?:the\s+)?([^,.;]+)/i],
+    ['above',/\b(?:above|over)\s+(?:the\s+)?([^,.;]+)/i],['below',/\b(?:below|under|beneath)\s+(?:the\s+)?([^,.;]+)/i],
+    ['behind',/\bbehind\s+(?:the\s+)?([^,.;]+)/i],['in front of',/\bin front of\s+(?:the\s+)?([^,.;]+)/i],
+    ['inside',/\b(?:inside|within)\s+(?:the\s+)?([^,.;]+)/i],['beside',/\b(?:beside|next to|alongside)\s+(?:the\s+)?([^,.;]+)/i],
+    ['surrounded by',/\bsurrounded by\s+([^,.;]+)/i],['flying through',/\bflying through\s+([^,.;]+)/i],
+    ['in the distance',/\bin the distance\b/i],['foreground',/\bin the foreground\b/i],['background',/\bin the background\b/i]
+  ];
+  const out=[];for(const [label,re] of patterns){const m=raw.match(re);if(m){const value=(m[1]||'').trim().replace(/\b(with|while|and|under warm|at sunset|at night)\b.*$/i,'').trim();const text=label==='in the distance'||label==='foreground'||label==='background'?label:(label+' '+value);if(text.length>label.length&&text.length<90&&!out.some(x=>x.toLowerCase()===text.toLowerCase()))out.push(text)}}return out.slice(0,6);
+}
+function rawPromptMatch(text,re){const m=String(text||'').match(re);return m?{text:m[0],index:m.index}:null}
+function mediaExtractActionVerbs(prompt,scene){
+  const p=mediaNormalizeWords(prompt),rules=[
+    ['flying',['flying','flies','soaring','gliding','hovering']],['circling',['circling','circle around','orbits around','loops around']],
+    ['diving',['diving','dives','swooping','swoops','dives toward']],['breathing energy',['breathing fire','breathing energy','breathes energy','fires a purple beam','shoots a purple beam','energy beam']],
+    ['landing',['landing','lands','touches down']],['walking',['walking','walks','strolling']],['running',['running','runs','sprinting']],
+    ['jumping',['jumping','jumps','leaping','leaps']],['turning',['turns','turning','looks back','looks around']],
+    ['waving',['waving','waves']],['dancing',['dancing','dances']],['attacking',['attacking','attacks','punches','strikes']],
+    ['accelerating',['accelerating','accelerates','speeds up','racing']],['drifting',['drifting','drifts','slides around']],
+    ['opening',['opens','opening','unfolds','spreads its wings']],['closing',['closes','closing','folds its wings']],
+    ['blooming',['blooming','opens its petals','petals open']],['swaying',['swaying','sways','blowing in the wind']]
+  ];
+  const found=[];for(const [label,terms] of rules){const hits=terms.filter(t=>mediaPhraseIn(p,t));if(hits.length)found.push({label,term:hits[0],index:Math.min(...hits.map(t=>p.indexOf(t)))});}
+  const energyAttack=rawPromptMatch(prompt,/\b(?:breath(?:e|es|ing)?|shoot(?:s|ing)?|fire(?:s|ing)?|blast(?:s|ing)?)\b.{0,58}\b(?:purple|energy|beam|plasma|fire)\b/i);
+  if(energyAttack&&!found.some(x=>x.label==='breathing energy'))found.push({label:'breathing energy',term:'energy attack phrase',index:energyAttack.index});
+  found.sort((a,b)=>a.index-b.index);
+  const unique=[];for(const item of found)if(!unique.some(x=>x.label===item.label))unique.push(item);
+  if(!unique.length){if(scene==='mythical')unique.push({label:'flying',term:'default flight'});else if(scene==='vehicle'||scene==='motorcycle')unique.push({label:'idle',term:'default idle'});else unique.push({label:'ambient movement',term:'environment motion'});}
+  return unique.slice(0,6);
+}
+function mediaBuildStoryboard(prompt,interp,actions,kind){
+  const p=mediaNormalizeWords(prompt),scene=interp.scene,beats=[];
+  const add=(start,end,mode,title,description)=>beats.push({start,end,mode,title,description});
+  const explicit=actions.map(a=>a.label),has=x=>explicit.includes(x);
+  if(scene==='mythical'&&mediaHas(prompt,'minecraft','ender dragon','ender')){
+    if(has('circling')||has('flying'))add(0,.28,'flight','Establish flight','The dragon glides into frame; wings beat independently, the body banks and the tail counterbalances.');
+    if(has('circling'))add(.28,.53,'orbit','Circle the scene','The dragon follows a curved path around the End island and banks through the turn.');
+    if(has('diving'))add(.28,.56,'dive','Dive','The dragon pitches down toward the island, then starts to pull up.');
+    if(has('breathing energy')||has('attacking'))add(.53,.79,'attack','Energy attack','The jaw opens, the purple beam pulses from the mouth, and particles travel with it.');
+    if(has('landing'))add(.79,1,'landing','Land','The dragon descends, spreads its wings to brake, and settles toward the island.');
+    else add(beats.length?.79:.55,1,'flight','Climb out','The dragon climbs and banks away; wingbeats and tail motion continue.');
+  }else if(scene==='vehicle'||scene==='motorcycle'){
+    if(has('accelerating'))add(0,.30,'drive','Accelerate','The vehicle gains speed; wheels rotate and the body reacts to the road.');
+    if(has('drifting'))add(.30,.72,'drift','Corner / drift','The vehicle yaws sideways through a turn with visible wheel rotation and road movement.');
+    else if(has('turning'))add(.30,.72,'drive','Turn','The vehicle steers through a smooth curve with body roll.');
+    add(.72,1,'drive','Exit shot','The vehicle continues forward and settles into the final composition.');
+  }else if(scene==='robot'||scene==='character'||scene==='animal'){
+    if(has('walking')||has('running'))add(0,.62,has('running')?'run':'walk',has('running')?'Run cycle':'Walk cycle','Alternating limb movement, foot contact, body bounce and head stabilization.');
+    if(has('jumping'))add(.48,.82,'jump','Jump','The subject crouches, lifts off, arcs through the air and lands.');
+    if(has('waving')||has('turning')||has('attacking')||has('dancing'))add(.62,1,has('dancing')?'dance':has('attacking')?'attack':'gesture','Gesture / action','The upper body and arms perform the requested gesture while the stance remains grounded.');
+  }else if(scene==='flower'||scene==='nature'||scene==='ocean'){
+    add(0,.35,'ambient','Establish environment','Clouds, plants, water or atmospheric elements move gently.');
+    if(has('blooming'))add(.35,.78,'bloom','Bloom','The flower opens gradually with petal movement.');
+    else if(has('swaying'))add(.35,.78,'ambient','Wind movement','Leaves, grass or nearby elements sway in the wind.');
+    add(.78,1,'ambient','Settle','The motion eases into a calm closing frame.');
+  }else{
+    add(0,.28,'ambient','Establish shot','Introduce the main subject, setting and depth layers.');
+    if(has('walking')||has('running')||has('accelerating')||has('diving'))add(.28,.72,has('running')?'run':has('walking')?'walk':has('diving')?'dive':'drive','Main action','Animate the subject action with secondary motion and environment response.');
+    else if(has('waving')||has('turning')||has('jumping')||has('attacking'))add(.28,.72,'attack','Main action','Perform the requested gesture or movement while preserving the composition.');
+    add(.72,1,'ambient','Closing shot','Ease the subject and background into a clear final frame.');
+  }
+  if(!beats.length)add(0,1,mediaAnimationMode(interp,prompt),'Continuous action','Animate the main subject and scene details throughout the clip.');
+  // Normalize any gaps into a continuous storyboard without changing authored beats.
+  beats.sort((a,b)=>a.start-b.start);if(beats[0].start>0)beats.unshift({start:0,end:beats[0].start,mode:'ambient',title:'Opening',description:'Establish the scene.'});
+  return beats.map((b,i)=>({...b,start:Math.max(0,b.start),end:Math.min(1,Math.max(b.start+.02,b.end)),index:i}));
+}
+function mediaThinkBeforeRender(prompt,kind,research){
+  const i=mediaInterpretPrompt(prompt,$('mediaStyle')?.value||'auto'),dimension=mediaRenderDimension(prompt,i),actions=mediaExtractActionVerbs(prompt,i.scene),relations=mediaExtractSpatialRelations(prompt),blueprint=research?.blueprint||mediaLastBlueprint||mediaBuildBlueprint(prompt,i,research),storyboard=mediaBuildStoryboard(prompt,i,actions,kind);
+  const style=$('mediaStyle')?.selectedOptions?.[0]?.textContent||'Auto from prompt',lens=$('mediaLens')?.value||'50';
+  const requirements=[...new Set([...(blueprint.required||[]),...(i.features||[])])];
+  const plan={subject:i.primarySubject,scene:i.scene,setting:i.setting,dimension,style,action:actions.map(a=>a.label),actions,relations,lighting:i.lighting||i.timeOfDay,weather:i.weather,material:i.material,color:i.color?.name||'not specified',camera:i.camera,lens,negative:mediaNormalizeWords($('mediaNegativePrompt')?.value||'').split(' ').filter(Boolean),required:requirements,supported:blueprint.supported||[],unsupported:blueprint.unsupported||[],facts:(research?.facts||[]).slice(0,6),references:(research?.references||[]).slice(0,8),storyboard,kind,created:Date.now()};
+  mediaLastPlan=plan;mediaLastBlueprint=blueprint;renderMediaThinkingPlan(plan);return plan;
+}
+function renderMediaThinkingPlan(plan){
+  const grid=$('mediaThinkGrid'),timeline=$('mediaThinkTimeline'),state=$('mediaThinkState'),coverage=$('mediaThinkCoverage');if(!grid||!timeline||!state)return;
+  grid.innerHTML='';timeline.innerHTML='';
+  const cells=[['MAIN SUBJECT',plan.subject],['ENVIRONMENT',plan.setting],['DIMENSION',plan.dimension==='2d'?'2D illustration': '3D-style perspective'],['ACTION',plan.actions.map(a=>a.label).join(' → ')],['CAMERA / LIGHT',plan.camera+' · '+(plan.lighting||'automatic')],['RELATIONSHIPS',plan.relations.join(' · ')||'No explicit spatial relation']];
+  for(const [label,value] of cells){const node=document.createElement('div');node.className='media-think-cell';const strong=document.createElement('strong');strong.textContent=label;const span=document.createElement('span');span.textContent=value||'Not specified';node.append(strong,span);grid.append(node)}
+  for(const beat of plan.storyboard){const row=document.createElement('div');row.className='media-think-beat';const time=document.createElement('time');time.textContent=Math.round(beat.start*100)+'–'+Math.round(beat.end*100)+'%';const text=document.createElement('span');text.textContent=beat.title+': '+beat.description;row.append(time,text);timeline.append(row)}
+  state.textContent='Plan ready · '+plan.storyboard.length+' beats';
+  const missed=plan.unsupported.length;coverage.className=missed?'media-think-warning':'media-think-ok';coverage.textContent='Required details: '+plan.required.length+' · Renderer paths: '+plan.supported.length+' · Not directly implemented: '+missed+'. '+(missed?'These details may be simplified or omitted in this procedural renderer.':'All mapped details have a scene-specific drawing path; pixel-level semantic verification is not available.');
+}
+function mediaModeAtProgress(baseMode,progress){
+  const plan=mediaLastPlan;if(!plan||!plan.storyboard?.length)return baseMode;
+  const beat=plan.storyboard.find(b=>progress>=b.start&&(progress<b.end||progress===1&&b.end===1))||plan.storyboard[plan.storyboard.length-1];
+  return beat?.mode||baseMode;
+}
+
 function mediaPromptSummary(prompt,style){
   const i=mediaInterpretPrompt(prompt,style),names={city:'city / architecture',castle:'castle / fortress',landscape:'landscape',ocean:'ocean / coast',space:'outer space',nature:'forest / nature',house:'house / building',mythical:'mythical creature',flower:'flower / plant',rocket:'rocket / spacecraft',robot:'robot',vehicle:'vehicle',animal:'animal',character:'person / character',abstract:'abstract composition'};
   const subjectLabel=mediaHas(prompt,'minecraft','ender dragon')?'Minecraft Ender Dragon':(names[i.scene]||i.scene);const dim=mediaRenderDimension(prompt,i);const dimensionLabel=dim==='2d'?'2D illustration': '3D-style perspective / voxel';const lines=['SUBJECT  '+subjectLabel+(i.primarySubject&&i.primarySubject!==i.scene&&i.primarySubject!==subjectLabel?' · '+i.primarySubject:''),'SETTING  '+i.setting,'DIMENSION  '+dimensionLabel,'COMPOSITION  '+i.camera,'LIGHT  '+(i.lighting!=='auto'?i.lighting:i.timeOfDay==='unspecified'?'automatic':i.timeOfDay),'STYLE  '+(style==='auto'?'prompt-matched':style)+' · '+i.architecture+' · '+i.mood];
   if(i.color)lines.push('SUBJECT COLOR  '+i.color.name);if(i.material!=='mixed materials')lines.push('MATERIAL  '+i.material);if(i.action!=='natural pose')lines.push('ACTION  '+i.action);if(i.subjectCount>1)lines.push('SUBJECT COUNT  '+i.subjectCount);if(i.weather!=='unspecified')lines.push('WEATHER  '+i.weather);if(i.features.length)lines.push('REQUESTED DETAILS  '+i.features.join(', '));if(i.realism)lines.push('RENDER TREATMENT  realistic lighting and material shading');const lens=$('mediaLens')?.value||'50',motionStrength=Number($('mediaMotionStrength')?.value??65),atmosphere=$('mediaAtmosphere')?.value||'cinematic',anim=mediaAnimationMode(i,prompt);lines.push('LENS  '+(lens==='macro'?'macro close focus':lens+'mm'));lines.push('ATMOSPHERE  '+atmosphere);lines.push('MOTION INTENSITY  '+motionStrength+'%');lines.push('SUBJECT ANIMATION  '+anim+' · '+mediaAnimationDescription(i.scene,anim,dim));lines.push('VIDEO CAMERA  '+i.motion);
   const blueprint=mediaLastBlueprint&&mediaLastBlueprint.subject===i.primarySubject?mediaLastBlueprint:null;if(blueprint?.required?.length)lines.push('DETAIL ADHERENCE  '+blueprint.supported.length+'/'+blueprint.required.length+' core renderer detail(s) mapped');if(blueprint?.unsupported?.length)lines.push('NOT BUILT YET  '+blueprint.unsupported.join(', '));
+  const plan=mediaLastPlan&&mediaLastPlan.subject===i.primarySubject?mediaLastPlan:null;if(plan){lines.push('THINKING PLAN  '+plan.actions.map(a=>a.label).join(' → '));if(plan.relations.length)lines.push('SPATIAL RELATIONSHIPS  '+plan.relations.join(' · '));if(plan.storyboard.length)lines.push('VIDEO STORYBOARD  '+plan.storyboard.map(b=>b.title).join(' → '))}
   return 'HAILGPT PROMPT BREAKDOWN\n'+lines.join('\n');
 }
 function drawEnderDragon3D(ctx,w,h,time,progress,mode,motionPower,prompt,quality){
@@ -1382,7 +1488,7 @@ function drawEnderDragon3D(ctx,w,h,time,progress,mode,motionPower,prompt,quality
   else if(mode==='dive'){travelX=-.035+.07*Math.sin(p*Math.PI);travelY=p<.56?p*.22:.123-(p-.56)*.27;roll=.28*Math.sin(p*Math.PI*1.5);pitch=.23*Math.sin(p*Math.PI);yaw=.40+.12*Math.sin(p*Math.PI*2);scaleBoost=1+.09*Math.sin(p*Math.PI)}
   else if(mode==='attack'){travelX=.045*Math.sin(p*Math.PI*2);travelY=.025*Math.sin(p*Math.PI*4);roll=.11*Math.sin(p*Math.PI*2);pitch=.08*Math.sin(p*Math.PI*4);yaw=.42+.08*Math.sin(p*Math.PI*2)}
   else if(mode==='idle'){travelX=.012*Math.sin(phase*1.2);travelY=.018*Math.sin(phase*2.1);pitch=.025*Math.sin(phase*1.5)}
-  const cx=w*(.50+travelX),cy=h*(.47+travelY)+Math.sin(phase*2.25)*unit*.012,modelScale=unit*.37*scaleBoost;
+  const cx=w*(.50+travelX),cy=h*(.50+travelY)+Math.sin(phase*2.25)*unit*.009,modelScale=unit*.32*scaleBoost;
   const flap=Math.sin(time/142)*.82*(motionPower||1),tailPulse=time/195,legPulse=time/145;
   const fov=5.1,faces=[];
   // End dimension backdrop: distant void, floating island, broken obsidian pillars and crystals.
@@ -1425,10 +1531,10 @@ function drawEnderDragon3D(ctx,w,h,time,progress,mode,motionPower,prompt,quality
   };
   const wing=(side)=>{
     // Give the far wing extra span so perspective does not collapse it into a thin edge.
-    const farBoost=side>0?1.82:1.0;
+    const farBoost=side>0?1.38:1.0;
     const angle=flap*side,root=[-.055,.12,side*.15];
     const wp=(x,y,z)=>{
-      const zz=z*farBoost,xx=x*(side>0?1.08:1.0)+(side>0?zz*.16:0);
+      const zz=z*farBoost,xx=x*(side>0?1.28:1.0)+(side>0?zz*.10:0);
       const yy=y*Math.cos(angle)-(side*zz)*Math.sin(angle),depth=y*Math.sin(angle)+(side*zz)*Math.cos(angle);
       return [root[0]+xx,root[1]+yy,root[2]+depth];
     };
@@ -1513,35 +1619,96 @@ function drawEnderDragon3D(ctx,w,h,time,progress,mode,motionPower,prompt,quality
   for(let i=0;i<90;i++){const x=(hashSeed('ender-mote-x'+i)%w+time*(.008+(i%5)*.002))%w,y=(hashSeed('ender-mote-y'+i)%h+Math.sin(time/500+i)*unit*.018)%h;ctx.globalAlpha=.14+(i%5)*.055;ctx.fillStyle=i%4?'#bc8be9':'#f1dcff';ctx.beginPath();ctx.arc(x,y,unit*(.0015+(i%3)*.001),0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;  ctx.restore();
 }
 function drawEnderDragon2D(ctx,w,h,time,progress,mode,motionPower,prompt){
-  const unit=Math.min(w,h),phase=progress*Math.PI*2,flap=Math.sin(time/145)*.58*motionPower,bob=Math.sin(time/245)*unit*.018;
-  // Paint the End background in screen space, then restore the scene transform for the creature.
-  ctx.save();ctx.setTransform(1,0,0,1,0,0);const bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#090614');bg.addColorStop(.58,'#171126');bg.addColorStop(1,'#28133b');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
-  const halo=ctx.createRadialGradient(w*.5,h*.43,0,w*.5,h*.43,unit*.64);halo.addColorStop(0,'#8a43c655');halo.addColorStop(1,'#8a43c600');ctx.fillStyle=halo;ctx.fillRect(0,0,w,h);
-  for(let i=0;i<115;i++){const sx=(hashSeed('2d-star'+i)%10000)/10000*w,sy=(hashSeed('2d-star-y'+i)%10000)/10000*h*.8;ctx.globalAlpha=.2+(i%4)*.1;ctx.fillStyle='#e7d5ff';ctx.fillRect(sx,sy,unit*.002,unit*.002)}ctx.globalAlpha=1;
-  for(let i=0;i<4;i++){const px=w*(.10+i*.25),base=h*.79,top=h*(.34+(i%2)*.13),pw=unit*.065;ctx.fillStyle='#21192e';ctx.beginPath();ctx.moveTo(px-pw*.55,base);ctx.lineTo(px-pw*.34,top);ctx.lineTo(px+pw*.36,top);ctx.lineTo(px+pw*.60,base);ctx.closePath();ctx.fill();ctx.fillStyle='#bd8cff';ctx.beginPath();ctx.moveTo(px,top-unit*.045);ctx.lineTo(px+unit*.018,top+unit*.01);ctx.lineTo(px,top+unit*.055);ctx.lineTo(px-unit*.018,top+unit*.01);ctx.closePath();ctx.fill()}
-  ctx.restore();ctx.save();ctx.setTransform(1,0,0,1,0,0);
-  let x=w*.50+Math.sin(phase)*unit*(mode==='flyby'?.18:.065),y=h*.46+bob,roll=Math.sin(phase)*.10;
-  if(mode==='dive')y+=Math.sin(progress*Math.PI)*unit*.16;if(mode==='attack'||mode==='orbitAttack')x+=Math.sin(time/280)*unit*.018;
-  ctx.translate(x,y);ctx.rotate(roll);const s=unit*.39;
-  const glow=(r,c,a)=>{const g=ctx.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,c+a);g.addColorStop(1,c+'00');ctx.fillStyle=g;ctx.fillRect(-r,-r,r*2,r*2)};
-  // A graphic, readable silhouette with curved membranes.
-  const wing=(side)=>{ctx.save();ctx.scale(side,1);ctx.rotate(flap*.85);ctx.beginPath();ctx.moveTo(-s*.08,-s*.16);ctx.quadraticCurveTo(s*.02,-s*.68,s*.72,-s*1.05);ctx.quadraticCurveTo(s*.77,-s*.40,s*1.02,s*.22);ctx.quadraticCurveTo(s*.67,s*.05,s*.42,s*.36);ctx.quadraticCurveTo(s*.20,s*.26,-s*.08,-s*.16);ctx.closePath();const g=ctx.createLinearGradient(0,-s,.8*s,.4*s);g.addColorStop(0,'#9b75c7');g.addColorStop(.55,'#573a78');g.addColorStop(1,'#24172f');ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#c3a4e7';ctx.lineWidth=s*.018;ctx.stroke();for(let k=1;k<=4;k++){const t=k/5;ctx.beginPath();ctx.moveTo(-s*.05,-s*.12);ctx.quadraticCurveTo(s*(.2+t*.3),-s*(.46+t*.35),s*(.42+t*.58),s*(.20-t*.02));ctx.strokeStyle='#d0afea99';ctx.lineWidth=s*.012;ctx.stroke()}ctx.restore()};
-  wing(-1);wing(1);
-  // Tail segments.
-  ctx.beginPath();ctx.moveTo(-s*.40,s*.08);ctx.bezierCurveTo(-s*.82,s*.08+Math.sin(time/240)*s*.06,-s*1.15,s*.38+Math.sin(time/270)*s*.10,-s*1.42,s*.42);ctx.strokeStyle='#21192e';ctx.lineWidth=s*.15;ctx.lineCap='round';ctx.stroke();ctx.strokeStyle='#8a6aaa';ctx.lineWidth=s*.025;ctx.stroke();
-  // Body, neck and shoulders.
-  const body=ctx.createLinearGradient(-s*.3,-s*.2,s*.3,s*.4);body.addColorStop(0,'#59456d');body.addColorStop(.4,'#262033');body.addColorStop(1,'#100d19');ctx.fillStyle=body;ctx.beginPath();ctx.ellipse(0,s*.10,s*.52,s*.27,-.05,0,Math.PI*2);ctx.fill();
-  ctx.beginPath();ctx.moveTo(s*.25,-s*.08);ctx.quadraticCurveTo(s*.52,-s*.42,s*.78,-s*.33);ctx.quadraticCurveTo(s*.90,-s*.22,s*.79,-s*.10);ctx.lineTo(s*.50,s*.07);ctx.fillStyle='#2d243c';ctx.fill();
-  // Head and angular jaw.
-  ctx.beginPath();ctx.moveTo(s*.62,-s*.34);ctx.lineTo(s*.78,-s*.49);ctx.lineTo(s*1.08,-s*.41);ctx.lineTo(s*1.20,-s*.29);ctx.lineTo(s*1.04,-s*.18);ctx.lineTo(s*.78,-s*.16);ctx.closePath();ctx.fillStyle='#211a2d';ctx.fill();ctx.strokeStyle='#9b7fbd';ctx.lineWidth=s*.012;ctx.stroke();
-  ctx.beginPath();ctx.moveTo(s*.78,-s*.45);ctx.lineTo(s*.68,-s*.68);ctx.lineTo(s*.90,-s*.53);ctx.moveTo(s*.92,-s*.42);ctx.lineTo(s*1.02,-s*.62);ctx.lineTo(s*1.04,-s*.39);ctx.strokeStyle='#b99bd8';ctx.lineWidth=s*.035;ctx.stroke();
-  glow(s*.20,'#b55dff','77');ctx.fillStyle='#e4a8ff';ctx.beginPath();ctx.ellipse(s*.93,-s*.34,s*.045,s*.024,0,0,Math.PI*2);ctx.fill();
-  // Legs with small claws.
-  for(const side of [-1,1])for(let n=0;n<2;n++){const a=Math.sin(time/210+side+n*Math.PI)*s*.06,px=side*s*(.20+n*.13),py=s*.20;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+side*s*.08+a,py+s*.22);ctx.lineTo(px+side*s*.15+a,py+s*.23);ctx.strokeStyle='#211a2d';ctx.lineWidth=s*.075;ctx.lineCap='round';ctx.stroke();for(let k=0;k<2;k++){ctx.beginPath();ctx.moveTo(px+side*s*.15+a,py+s*.23);ctx.lineTo(px+side*s*(.20+k*.035)+a,py+s*.28);ctx.strokeStyle='#d1c2e0';ctx.lineWidth=s*.012;ctx.stroke()}}
-  // Purple breath has an animated pulse and sparks.
-  if(mode==='attack'||mode==='orbitAttack'||mediaHas(prompt,'breathing purple energy','purple energy beam','breathing fire','energy breath','energy beam')){const pulse=.6+.4*Math.sin(time/95),gx=s*1.23,gy=-s*.24;const beam=ctx.createLinearGradient(gx,gy,gx+s*1.0,gy+s*.13);beam.addColorStop(0,'#e8c1ff');beam.addColorStop(.35,'#b75aff');beam.addColorStop(1,'#7b24dc00');ctx.strokeStyle=beam;ctx.lineWidth=s*(.06+.025*pulse);ctx.beginPath();ctx.moveTo(gx,gy);ctx.quadraticCurveTo(gx+s*.45,gy+s*.08,gx+s*1.05,gy+s*.13);ctx.stroke();glow(s*.65,'#a747ff','55');for(let k=0;k<18;k++){const t=(time*.0007+k/18)%1,px=gx+s*(.1+t*.9),py=gy+s*(Math.sin(t*12+k)*.08);ctx.globalAlpha=.3+.5*(1-t);ctx.fillStyle='#e7c5ff';ctx.fillRect(px,py,s*.012,s*.012)}ctx.globalAlpha=1}
+  const unit=Math.min(w,h),p=Math.max(0,Math.min(1,progress)),phase=p*Math.PI*2,seconds=time/1000;
+  const power=Math.max(.25,Math.min(1.7,motionPower||1)),flap=Math.sin(time/138)*.62*power;
+  const bob=Math.sin(time/255)*unit*.012;
+  // 2D illustrated End environment: layered void, obsidian towers, island and portal.
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);
+  const bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#080611');bg.addColorStop(.46,'#171127');bg.addColorStop(.76,'#29153d');bg.addColorStop(1,'#090812');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+  const halo=ctx.createRadialGradient(w*.50,h*.43,0,w*.50,h*.43,unit*.66);halo.addColorStop(0,'#9b56d65a');halo.addColorStop(.56,'#6e3cae20');halo.addColorStop(1,'#8a43c600');ctx.fillStyle=halo;ctx.fillRect(0,0,w,h);
+  for(let i=0;i<150;i++){const sx=(hashSeed('2d-star'+i)%10000)/10000*w,sy=(hashSeed('2d-star-y'+i)%10000)/10000*h*.76,r=unit*(.0008+(i%4)*.00045);ctx.globalAlpha=.18+(i%5)*.09;ctx.fillStyle=i%11===0?'#ead0ff':'#cbbddd';ctx.beginPath();ctx.arc(sx,sy,r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+  // Floating island silhouette stays below the dragon.
+  ctx.fillStyle='#0a0911';ctx.beginPath();ctx.moveTo(w*.14,h*.79);ctx.lineTo(w*.27,h*.75);ctx.lineTo(w*.40,h*.775);ctx.lineTo(w*.53,h*.75);ctx.lineTo(w*.68,h*.77);ctx.lineTo(w*.86,h*.81);ctx.lineTo(w*.78,h*.89);ctx.lineTo(w*.61,h*.92);ctx.lineTo(w*.43,h*.91);ctx.lineTo(w*.26,h*.87);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#241a30';ctx.beginPath();ctx.moveTo(w*.14,h*.79);ctx.lineTo(w*.27,h*.75);ctx.lineTo(w*.40,h*.775);ctx.lineTo(w*.53,h*.75);ctx.lineTo(w*.68,h*.77);ctx.lineTo(w*.86,h*.81);ctx.lineTo(w*.78,h*.84);ctx.lineTo(w*.61,h*.87);ctx.lineTo(w*.43,h*.86);ctx.lineTo(w*.26,h*.84);ctx.closePath();ctx.fill();
+  for(let i=0;i<29;i++){const xx=w*(.25+(i%10)*.055),yy=h*(.82+Math.sin(i*2.2)*.016),sz=unit*(.009+(i%4)*.004);ctx.fillStyle=i%3?'#332644':'#4b355e';ctx.fillRect(xx,yy,sz,sz*.62)}
+  // Four obsidian pillars frame the flight path instead of hiding the creature.
+  for(let i=0;i<4;i++){const x=w*(.085+i*.275),base=h*.79,top=h*(.34+(i%2)*.10),pw=unit*(.035+(i%2)*.008);const g=ctx.createLinearGradient(x-pw,top,x+pw,base);g.addColorStop(0,'#57446c');g.addColorStop(.25,'#241b34');g.addColorStop(1,'#090811');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-pw*.62,base);ctx.lineTo(x-pw*.43,top);ctx.lineTo(x+pw*.43,top);ctx.lineTo(x+pw*.62,base);ctx.closePath();ctx.fill();ctx.strokeStyle='#806a99aa';ctx.lineWidth=unit*.002;ctx.stroke();if(i%2===0){const cy=top-unit*.055;ctx.save();ctx.translate(x,cy+Math.sin(time/230+i)*unit*.004);ctx.rotate(time/520+i);ctx.fillStyle='#ead8ff';ctx.shadowColor='#b875ff';ctx.shadowBlur=unit*.055;ctx.beginPath();ctx.moveTo(0,-unit*.035);ctx.lineTo(unit*.018,0);ctx.lineTo(0,unit*.035);ctx.lineTo(-unit*.018,0);ctx.closePath();ctx.fill();ctx.restore()}}
+  // End gateway and distant violet rays.
+  ctx.save();ctx.globalAlpha=.45;ctx.strokeStyle='#a879d0';ctx.lineWidth=unit*.009;ctx.shadowColor='#9e53e4';ctx.shadowBlur=unit*.04;ctx.beginPath();ctx.ellipse(w*.52,h*.59,unit*.105,unit*.16,-.08,0,Math.PI*2);ctx.stroke();ctx.restore();
+  ctx.restore();
+
+  // Character motion: distinct flight, orbit, flyby, dive and attack trajectories.
+  let dx=Math.sin(phase)*unit*.018,dy=bob,bank=Math.sin(phase)*.045,scale=unit*.315;
+  if(mode==='flyby'){dx=(-.16+.32*p)*unit;dy-=Math.sin(p*Math.PI)*unit*.035;bank=.15*Math.sin(p*Math.PI*2);scale=unit*(.29+.055*Math.sin(p*Math.PI))}
+  else if(mode==='dive'){dy+=((p<.58?p*.16:(.092-(p-.58)*.20))*unit);bank=.12*Math.sin(p*Math.PI*1.5)}
+  else if(mode==='orbit'||mode==='orbitAttack'){dx=Math.sin(phase)*unit*.04;dy+=Math.cos(phase)*unit*.016;bank=Math.sin(phase)*.09}
+  else if(mode==='attack'){dx=Math.sin(seconds*1.5)*unit*.012;bank=Math.sin(seconds*2.2)*.025}
+  else if(mode==='idle'){dx=Math.sin(seconds)*unit*.008;dy+=Math.sin(seconds*1.7)*unit*.01}
+
+  ctx.save();ctx.translate(w*.51+dx,h*.465+dy);ctx.rotate(bank);const s=scale;
+  const poly=(pts,fill,stroke=null,lw=s*.012)=>{ctx.beginPath();ctx.moveTo(pts[0][0]*s,pts[0][1]*s);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0]*s,pts[i][1]*s);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.lineJoin='round';ctx.stroke()}};
+  const line=(pts,color,width)=>{ctx.beginPath();ctx.moveTo(pts[0][0]*s,pts[0][1]*s);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0]*s,pts[i][1]*s);ctx.strokeStyle=color;ctx.lineWidth=width*s;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke()};
+  const oval=(x,y,rx,ry,fill,stroke=null,lw=s*.01)=>{ctx.beginPath();ctx.ellipse(x*s,y*s,rx*s,ry*s,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke()}};
+  const glow=(x,y,r,color,alpha='88')=>{const g=ctx.createRadialGradient(x*s,y*s,0,x*s,y*s,r*s);g.addColorStop(0,color+alpha);g.addColorStop(1,color+'00');ctx.fillStyle=g;ctx.fillRect((x-r)*s,(y-r)*s,r*s*2,r*s*2)};
+  const attack=mode==='attack'||mode==='orbitAttack';
+  const jawOpen=attack&&p>.48&&p<.82?.10*(.5+.5*Math.sin(time/60)):.018*Math.sin(time/210);
+
+  // Far wing first; broad curved silhouette and multiple membrane panels.
+  function drawWing(far){
+    ctx.save();ctx.translate(far?.03:-.12,far?-.08:.015);ctx.rotate((far?-.12:.04)+(far?-.72:1)*flap*.60);
+    const pts=far?[[0,0],[.16,-.38],[.56,-.73],[.72,-.64],[.49,-.40],[.62,-.13],[.34,-.20],[.20,.10]]:[[0,0],[-.24,-.43],[-1.00,-.91],[-.84,-.46],[-.60,-.28],[-.72,.12],[-.39,-.05],[-.18,.18]];
+    const fill=ctx.createLinearGradient(-s*.9,-s*.9,s*.7,s*.25);fill.addColorStop(0,far?'#795a9a':'#a17bc8');fill.addColorStop(.42,far?'#49345f':'#62427f');fill.addColorStop(1,'#1b1428');
+    poly(pts,fill,far?'#9c7fba':'#d3b1ed',.018);
+    const root=pts[0];for(let k=1;k<pts.length-1;k++){line([root,pts[k]],far?'#b18fceaa':'#e0c8f3cc',k===2?.018:.012)}
+    // Finger joints and membrane ribs.
+    for(let k=1;k<pts.length-1;k++){const q=pts[k];oval(q[0],q[1],.022,.022,far?'#9b7ab8':'#d4b5ec')}
+    ctx.restore();
+  }
+  drawWing(true);drawWing(false);
+
+  // Tail: a tapered, segmented curve with dorsal barbs.
+  ctx.beginPath();ctx.moveTo(-.36,.02);ctx.bezierCurveTo(-.70,.02+Math.sin(time/240)*.06,-1.08,.26+Math.sin(time/260)*.09,-1.48,.38+Math.sin(time/300)*.06);ctx.strokeStyle='#15111e';ctx.lineWidth=s*.145;ctx.lineCap='round';ctx.stroke();ctx.strokeStyle='#6f598b';ctx.lineWidth=s*.035;ctx.stroke();
+  for(let k=0;k<7;k++){const t=k/7,x=-.48-t*.76,y=.05+t*.28+Math.sin(time/250+k*.5)*.035;poly([[x,y-.08],[x+.08,y-.03],[x+.02,y+.06]],k%2?'#5d4777':'#9270b2','#32243f',s*.008)}
+  // Rear legs sit behind the torso.
+  for(const side of [-1,1]){const swing=Math.sin(time/165+side)*.08*power;ctx.save();ctx.translate((side<0?-.22:.12)*s,.18*s);ctx.rotate(swing);line([[0,0],[-.02,.25],[.04,.43]],'#211a2e',.14);line([[.04,.42],[.13,.45],[.17,.42]],'#c4b4d8',.035);ctx.restore()}
+
+  // Main armored torso with a shaded belly and layered plates.
+  const body=ctx.createLinearGradient(-.42*s,-.24*s,.28*s,.42*s);body.addColorStop(0,'#655078');body.addColorStop(.26,'#33283f');body.addColorStop(.68,'#1d1728');body.addColorStop(1,'#0d0a14');
+  oval(-.02,.08,.49,.265,body,'#a18ab8',.012);
+  oval(-.08,.20,.34,.11,'#21192d88','#715b86',.008);
+  // Shoulder armor and ribbed side plates.
+  for(let k=0;k<7;k++){const x=-.30+k*.095,y=-.13-Math.sin(k*.43)*.025;poly([[x,y],[x+.08,y-.055],[x+.15,y+.005],[x+.07,y+.055]],k%2?'#433450':'#59436d','#221a30',s*.008)}
+  // Dorsal spines follow the back from shoulders to tail base.
+  for(let k=0;k<9;k++){const x=-.38+k*.105,y=-.12-Math.sin(k*.42)*.02;poly([[x-.035,y+.02],[x+.045,y+.02],[x+.005,y-.15-(k%3)*.018]],k%2?'#70548d':'#a184c2','#382947',s*.008)}
+
+  // Neck is visibly segmented and tapers toward the head.
+  line([[.22,-.08],[.43,-.19],[.62,-.28],[.82,-.29]],'#20192c',.17);
+  line([[.22,-.12],[.44,-.22],[.62,-.30],[.83,-.30]],'#79628e',.035);
+  for(let k=0;k<4;k++){const x=.28+k*.125,y=-.13-k*.043;line([[x,y-.055],[x+.07,y+.015]],'#9279aa',.025)}
+  // Front legs and feet with three distinct claws each.
+  for(const side of [-1,1]){const swing=Math.sin(time/152+side*1.5)*.09*power;ctx.save();ctx.translate(.18*s,.11*s);ctx.rotate(swing*side);line([[0,0],[.06,.23],[.10,.40]],'#1a1424',.12);line([[.10,.39],[.21,.42]],'#332640',.075);for(let j=0;j<3;j++)line([[.18+j*.035,.42],[.23+j*.035,.45]],'#d2c5df',.025);ctx.restore()}
+
+  // Head: angular skull, muzzle, lower jaw, horns and cheek spikes.
+  poly([[.61,-.37],[.70,-.52],[.93,-.56],[1.12,-.47],[1.18,-.34],[1.07,-.23],[.82,-.22],[.69,-.28]],'#272034','#a68bbf',s*.014);
+  poly([[.89,-.35],[1.22,-.33],[1.16,-.25],[.94,-.24]],'#3b2b4c','#a68bbf',s*.010);
+  poly([[.90,-.23],[1.18,-.23],[1.10,-.18],[.91,-.17]],'#110d19','#7e6698',s*.009);
+  // Horn pair and smaller jaw/cheek spikes.
+  poly([[.74,-.49],[.67,-.72],[.83,-.56]],'#b49acb','#e2c9f5',s*.009);
+  poly([[.91,-.53],[1.02,-.74],[1.01,-.49]],'#9e80bc','#e2c9f5',s*.009);
+  poly([[1.04,-.24],[1.16,-.17],[1.08,-.14]],'#a78ac1');
+  // Glowing purple eye, slit pupil and brow ridge.
+  glow(.96,-.42,.19,'#a844ff','9a');oval(.975,-.415,.052,.027,'#edbaff');oval(.988,-.415,.014,.026,'#170d24');line([[.89,-.48],[.99,-.50],[1.08,-.47]],'#d0b5e5',.025);
+  // Breath attack is visible in the keyframe and animates in the video timeline.
+  if(attack||mediaHas(prompt,'breathing purple energy','purple energy beam','breathing fire','energy breath','energy beam','shoots a purple beam','breathing a bright purple energy beam')){
+    const active=attack?(p>.45&&p<.83?1:0):1,pulse=active*(.76+.24*Math.sin(time/56)),ox=1.15,oy=-.30;
+    const beam=ctx.createLinearGradient(ox*s,oy*s,1.95*s,(oy+.12)*s);beam.addColorStop(0,'#f5dcff');beam.addColorStop(.24,'#c36aff');beam.addColorStop(.72,'#8b43e5');beam.addColorStop(1,'#6124c900');ctx.globalAlpha=.92*active;ctx.strokeStyle=beam;ctx.lineWidth=s*(.060+.026*pulse);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(ox*s,oy*s);ctx.bezierCurveTo(1.42*s,(oy-.02)*s,1.68*s,(oy+.15)*s,1.98*s,(oy+.10)*s);ctx.stroke();ctx.globalAlpha=1;
+    for(let k=0;k<35;k++){const t=(seconds*.72+k/35)%1,x=ox+(1.96-ox)*t,y=oy+.10*t+Math.sin(t*16+k)*.055;ctx.globalAlpha=active*(.25+.55*(1-t));oval(x,y,.012+(k%3)*.004,.012+(k%3)*.004,k%4?'#d9a7ff':'#fff1ff')}ctx.globalAlpha=1;
+  }
+  // Motion motes and foreground energy flecks.
+  for(let i=0;i<52;i++){const seed=hashSeed('2d-ender-mote'+i),mx=((seed%w)+time*(.006+(i%4)*.001))%w,my=((seed>>>8)%h+Math.sin(time/420+i)*unit*.018)%h;ctx.globalAlpha=.12+(i%5)*.05;ctx.fillStyle=i%4?'#b98be5':'#f3e0ff';ctx.beginPath();ctx.arc(mx-w*.51,my-h*.465,unit*(.0014+(i%3)*.0008),0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
   ctx.restore();
 }
+
 function draw3DDepthFinish(ctx,w,h,time,interpretation,scene,renderDimension){
   const mode=renderDimension||mediaRenderDimension($('mediaPrompt')?.value||'',interpretation),unit=Math.min(w,h);if(mode!=='3d')return;
   ctx.save();
@@ -1562,7 +1729,7 @@ function draw2DGraphicFinish(ctx,w,h,time,scene){
   for(let y=unit*.04;y<h;y+=unit*.018)for(let x=(Math.floor(y/unit/.018)%2)*unit*.009;x<w;x+=unit*.018){ctx.beginPath();ctx.arc(x,y,unit*.0012,0,Math.PI*2);ctx.fill()}
   ctx.globalAlpha=.24;ctx.strokeStyle='#ffffff55';ctx.lineWidth=Math.max(1,unit*.0015);ctx.strokeRect(unit*.018,unit*.018,w-unit*.036,h-unit*.036);ctx.restore();
 }
-function drawPromptSpecificAccessories(ctx,w,h,time,interpretation,prompt){
+function drawPromptSpecificAccessoriesExtra(ctx,w,h,time,interpretation,prompt){
   const scene=interpretation.scene,unit=Math.min(w,h),has=(...terms)=>mediaHas(prompt,...terms);
   const path=(pts,color,width)=>{ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke()};
   const ellipse=(x,y,rx,ry,color,stroke)=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=Math.max(1,unit*.003);ctx.stroke()}};
@@ -1581,17 +1748,57 @@ function drawPromptSpecificAccessories(ctx,w,h,time,interpretation,prompt){
   }
 }
 
+function drawPromptSpecificAccessories(ctx,w,h,time,interpretation,prompt){
+  // Prompt-aware secondary details shared by image and video frames.
+  // Keep all extras opt-in: never add unrelated props simply to fill the scene.
+  const unit=Math.min(w,h),sec=time/1000,p=String(prompt||'').toLowerCase();
+  const has=(...terms)=>mediaHas(prompt,...terms);
+  const glow=(x,y,r,color,alpha='66')=>{const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color+alpha);g.addColorStop(1,color+'00');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)};
+  const line=(pts,color,width=unit*.003)=>{ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke()};
+  const ellipse=(x,y,rx,ry,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()};
+
+  // Light sources and particles explicitly requested by the prompt.
+  if(has('magic','magical particles','sparkles','glowing runes','enchanted','spell')){
+    ctx.save();for(let i=0;i<34;i++){const seed=hashSeed('magic-'+i),x=(seed%w+Math.sin(sec*1.4+i)*unit*.018)%w,y=((seed>>>9)%h+Math.cos(sec*1.1+i)*unit*.018)%h,r=unit*(.002+(i%4)*.0015);glow(x,y,r*8,'#b88cff','44');ellipse(x,y,r,r,i%3?'#e0c9ff':'#fff5ff')}ctx.restore();
+  }
+  if(has('lightning','electric sparks','electricity','electrical arcs')){
+    ctx.save();for(let i=0;i<5;i++){const x=w*(.18+i*.16),y=h*(.24+(i%3)*.15),phase=sec*5+i;ctx.globalAlpha=.42+.28*Math.sin(phase);line([[x,y],[x+unit*.018*Math.sin(phase),y+unit*.045],[x-unit*.012,y+unit*.075],[x+unit*.025,y+unit*.11]],'#a7eaff',unit*.003);glow(x,y,unit*.035,'#70cfff','26')}ctx.restore();
+  }
+  if(has('embers','flying embers','fire sparks','burning sparks')){
+    ctx.save();for(let i=0;i<Math.round(unit*.045);i++){const seed=hashSeed('ember-'+i),x=(seed%w+Math.sin(sec*.7+i)*unit*.02)%w,y=(h-(sec*unit*(.035+(i%5)*.012)+(seed>>>8)%h)%h),r=unit*(.0014+(i%4)*.001);ctx.globalAlpha=.28+(i%5)*.11;glow(x,y,r*10,'#ff7c36','32');ellipse(x,y,r,r*.7,i%3?'#ffad58':'#fff0ae')}ctx.restore();
+  }
+  // Scene-specific foreground props. These remain subordinate to the main subject.
+  if(interpretation.scene==='city'&&has('flags','banners','hanging banners')){
+    ctx.save();for(const x of [w*.18,w*.82]){const y=h*.49;line([[x,y-unit*.12],[x,y+unit*.03]],'#d5c4a6',unit*.004);ctx.beginPath();ctx.moveTo(x,y-unit*.12);ctx.quadraticCurveTo(x+unit*.04,y-unit*.10+Math.sin(sec*2)*unit*.008,x+unit*.07,y-unit*.085);ctx.lineTo(x+unit*.055,y-unit*.005);ctx.lineTo(x,y-unit*.025);ctx.closePath();ctx.fillStyle='#9a405a';ctx.fill();ctx.strokeStyle='#e3c69b';ctx.lineWidth=unit*.002;ctx.stroke()}ctx.restore();
+  }
+  if((interpretation.scene==='vehicle'||interpretation.scene==='motorcycle')&&has('exhaust','smoke trail','burnout','drifting','drift')){
+    ctx.save();for(let i=0;i<13;i++){const t=i/13,x=w*.24-t*unit*.12+Math.sin(sec*2+i)*unit*.01,y=h*.73+Math.cos(sec*1.8+i)*unit*.012,r=unit*(.008+t*.035);ctx.globalAlpha=.13*(1-t);ellipse(x,y,r,r*.62,'#9da8b9')}ctx.restore();
+  }
+  if(interpretation.scene==='flower'&&has('petals','falling petals','pollen')){
+    ctx.save();for(let i=0;i<26;i++){const seed=hashSeed('petal'+i),x=(seed%w+Math.sin(sec*.9+i)*unit*.025)%w,y=((seed>>>8)%h+sec*unit*(.02+(i%4)*.009))%h;ctx.save();ctx.translate(x,y);ctx.rotate(sec*1.7+i);ctx.globalAlpha=.45+(i%4)*.1;ctx.fillStyle=i%2?'#f3a7c8':'#ffe0e9';ctx.beginPath();ctx.ellipse(0,0,unit*.006,unit*.013,0,0,Math.PI*2);ctx.fill();ctx.restore()}ctx.restore();
+  }
+  if(has('lens flare','anamorphic flare')){
+    ctx.save();const x=w*(interpretation.timeOfDay==='sunrise'?.27:.72),y=h*.28;ctx.globalAlpha=.3;const g=ctx.createLinearGradient(0,y,w,y);g.addColorStop(0,'#9bdfff00');g.addColorStop(.5,'#bdeaff88');g.addColorStop(1,'#9bdfff00');ctx.fillStyle=g;ctx.fillRect(0,y-unit*.003,w,unit*.006);glow(x,y,unit*.045,'#fff1cf','55');ctx.restore();
+  }
+  if(has('subtitles','title text','caption text')){
+    // Deliberately not inventing copy: this is only an unobtrusive lower safe-area guide.
+    ctx.save();ctx.strokeStyle='#ffffff55';ctx.lineWidth=unit*.0018;ctx.strokeRect(w*.08,h*.88,w*.84,h*.075);ctx.restore();
+  }
+  drawPromptSpecificAccessoriesExtra(ctx,w,h,time,interpretation,prompt);
+}
+
 function drawMediaFrame(time=0,targetCanvas=null){
   const canvas=targetCanvas||$('mediaCanvas'),ctx=canvas.getContext('2d');if(!ctx)return;
   const w=canvas.width,h=canvas.height,prompt=$('mediaPrompt').value.trim()||'A luminous abstract dreamscape',style=$('mediaStyle').value;
   const interpretation=mediaInterpretPrompt(prompt,style);
-  const animMode=mediaAnimationMode(interpretation,prompt);
+  const baseAnimMode=mediaAnimationMode(interpretation,prompt);
   const pal=mediaPalette(style,prompt),scene=interpretation.scene,unit=Math.min(w,h);
   mediaSeed=hashSeed(prompt+'|'+style+'|'+w+'x'+h+'|variation:'+mediaVariation);
   ctx.clearRect(0,0,w,h);
   ctx.save();
   const clipDuration=(Number($('mediaDuration')?.value)||5)*1000;
   const progress=Math.max(0,Math.min(1,time/clipDuration));
+  const animMode=mediaModeAtProgress(baseAnimMode,progress);
   const lens=$('mediaLens')?.value||'50';
   const lensZoom=lens==='24'?.88:lens==='35'?.95:lens==='85'?1.10:lens==='macro'?1.24:1;
   const camZoom=(interpretation.camera==='close-up'?1.23:interpretation.camera==='wide establishing shot'||interpretation.camera==='wide panoramic view'?.94:interpretation.camera==='aerial view'?.96:interpretation.camera==='low angle'?1.045:1)*lensZoom;
@@ -2162,7 +2369,7 @@ function mediaEnhancePrompt(){
   $('mediaPrompt').value=enhanced.slice(0,1200);updateMediaBrief();$('mediaStatus').textContent='Prompt refined · original intent preserved';$('mediaOutput').textContent=mediaPromptSummary($('mediaPrompt').value,$('mediaStyle').value)+'\n\nHailGPT added scene-specific composition, material, lighting and detail guidance. Review the revised prompt before rendering.';
 }
 function openMediaStudio(){openOverlay('mediaOverlay');if(!$('mediaPrompt').value.trim())$('mediaPrompt').value='A cinematic fantasy city at sunset, intricate architecture, glowing windows, atmospheric lighting';$('mediaStatus').textContent='Local creative engine ready';$('mediaOutput').textContent=mediaPromptSummary($('mediaPrompt').value,$('mediaStyle').value)+'\n\nSelect Create image to render this interpretation.';if($('mediaBrief'))$('mediaBrief').textContent=mediaPromptSummary($('mediaPrompt').value,$('mediaStyle').value).replace('HAILGPT PROMPT BREAKDOWN\n','');}
-let mediaResearchCache=new Map(),mediaLastResearch=null,mediaLastBlueprint=null,mediaLastRenderAudit=null;
+let mediaResearchCache=new Map(),mediaLastResearch=null,mediaLastBlueprint=null,mediaLastRenderAudit=null,mediaLastPlan=null;
 async function searchCommonsVisualReferences(query,limit=7){
   const url='https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({action:'query',generator:'search',gsrsearch:query,gsrnamespace:'6',gsrlimit:String(limit),prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'420',format:'json',formatversion:'2',origin:'*'});
   const data=await fetchPublicJSON(url,8500);
@@ -2298,7 +2505,7 @@ function verifyProjectFiles(){saveActiveFile();const names=Object.keys(projectFi
   if(css){let depth=0;for(const c of css){if(c==='{')depth++;if(c==='}')depth--}if(depth===0)checks.push('CSS brace balance');else issues.push('CSS brace imbalance ('+depth+')');try{if(typeof CSSStyleSheet!=='undefined'){const sh=new CSSStyleSheet();sh.replaceSync(css);checks.push('Browser CSS parser accepted styles')}}catch(e){issues.push('CSS parse issue: '+e.message)}}
   if(js){try{new Function(js);checks.push('JavaScript syntax parsed (not executed)')}catch(e){issues.push('JavaScript syntax error: '+e.message)}}
   const ok=issues.length===0,detail=(checks.length?'Passed: '+checks.join('; ')+'. ':'')+(issues.length?'Issues: '+issues.join('; '):'No static issues found.')+' Native code still requires its actual compiler/runtime; static browser checks are not a full test suite.';return {ok,detail,checks,issues}}
-function mediaGenerateImageLocal(){const [w,h]=mediaDimensions();$('mediaCanvas').width=w;$('mediaCanvas').height=h;const heroFrameTime=(Number($('mediaDuration')?.value)||5)*420;drawMediaFrame(heroFrameTime);$('mediaCanvas').style.display='block';$('mediaRemoteImage').style.display='none';$('mediaVideoPreview').style.display='none';$('mediaStatus').textContent='Local artwork ready';$('mediaOutput').textContent='Prompt-guided vector scene · '+w+' × '+h+' · generated in this browser without a model or external service.';$('downloadImageBtn').disabled=false;$('downloadVideoBtn').disabled=true;$('saveGeneratedMediaBtn').disabled=false;if(mediaVideoUrl){URL.revokeObjectURL(mediaVideoUrl);mediaVideoUrl=null}mediaVideoBlob=null}
+function mediaGenerateImageLocal(){const [w,h]=mediaDimensions();$('mediaCanvas').width=w;$('mediaCanvas').height=h;const clipSeconds=Number($('mediaDuration')?.value)||5;const keyBeat=mediaLastPlan?.storyboard?.find(b=>['attack','dive','drift','run','walk','jump','bloom','gesture'].includes(b.mode));const stillProgress=keyBeat?(keyBeat.start+keyBeat.end)/2:.50;const heroFrameTime=clipSeconds*1000*stillProgress;drawMediaFrame(heroFrameTime);$('mediaCanvas').style.display='block';$('mediaRemoteImage').style.display='none';$('mediaVideoPreview').style.display='none';$('mediaStatus').textContent='Local artwork ready';$('mediaOutput').textContent='Prompt-guided vector scene · '+w+' × '+h+' · generated in this browser without a model or external service.';$('downloadImageBtn').disabled=false;$('downloadVideoBtn').disabled=true;$('saveGeneratedMediaBtn').disabled=false;if(mediaVideoUrl){URL.revokeObjectURL(mediaVideoUrl);mediaVideoUrl=null}mediaVideoBlob=null}
 async function mediaGenerateImage(){
   const prompt=$('mediaPrompt').value.trim();
   if(!prompt){$('mediaOutput').textContent='Describe the image first.';return}
@@ -2308,6 +2515,7 @@ async function mediaGenerateImage(){
   $('mediaOutput').textContent=mediaPromptSummary(prompt,$('mediaStyle').value)+'\n\nChecking public subject references and prompt coverage before local rendering…';
   try{
     const research=await researchCreativePrompt(prompt,'image');
+    mediaThinkBeforeRender(prompt,'image',research);
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
     mediaGenerateImageLocal();
     const audit=inspectCanvasResult($('mediaCanvas'));
@@ -2367,7 +2575,15 @@ function initProceduralAudioRig(prompt){
       if(preset==='action'||isVehicle){for(let t=.35;t<duration;t+=1.05){const at=t0+t,osc=ctx.createOscillator(),env=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(isVehicle?78:58,at);osc.frequency.exponentialRampToValueAtTime(34,at+.22);env.gain.setValueAtTime(.0001,at);env.gain.linearRampToValueAtTime(.16,at+.012);env.gain.exponentialRampToValueAtTime(.0001,at+.25);osc.connect(env);env.connect(master);osc.start(at);osc.stop(at+.27)}}
       if($('mediaSoundEffects')?.checked){
         const addNoise=(at,dur,center,peak)=>{const length=Math.ceil(ctx.sampleRate*dur),buf=ctx.createBuffer(1,length,ctx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*(.72*(1-i/length)+.08);const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),env=ctx.createGain();src.buffer=buf;filter.type='bandpass';filter.frequency.setValueAtTime(center,at);filter.Q.value=.55;env.gain.setValueAtTime(.0001,at);env.gain.linearRampToValueAtTime(peak,at+.12);env.gain.exponentialRampToValueAtTime(.0001,at+dur);src.connect(filter);filter.connect(env);env.connect(master);src.start(at);src.stop(at+dur)};
-        if(isDragon){for(let t=.8;t<duration;t+=2.65){const at=t0+t;addNoise(at,.95,720,.11);const o=ctx.createOscillator(),e=ctx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(150,at);o.frequency.exponentialRampToValueAtTime(48,at+.7);e.gain.setValueAtTime(.0001,at);e.gain.linearRampToValueAtTime(.045,at+.07);e.gain.exponentialRampToValueAtTime(.0001,at+.76);o.connect(e);e.connect(master);o.start(at);o.stop(at+.8)}}
+        if(isDragon){
+          // Soft rhythmic wing movement across the clip, followed by breath/roar events
+          // aligned to the storyboard attack beat instead of arbitrary timestamps.
+          for(let t=.18;t<duration;t+=.72){const at=t0+t;addNoise(at,.20,145,.018);}
+          const attackBeats=(mediaLastPlan?.storyboard||[]).filter(b=>b.mode==='attack');
+          const attackTimes=attackBeats.length?attackBeats.map(b=>Math.max(.15,b.start*duration)):[];
+          if(!attackTimes.length)for(let t=.8;t<duration;t+=2.65)attackTimes.push(t);
+          for(const t of attackTimes){const at=t0+t;addNoise(at,.95,720,.11);const o=ctx.createOscillator(),e=ctx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(150,at);o.frequency.exponentialRampToValueAtTime(48,at+.7);e.gain.setValueAtTime(.0001,at);e.gain.linearRampToValueAtTime(.045,at+.07);e.gain.exponentialRampToValueAtTime(.0001,at+.76);o.connect(e);e.connect(master);o.start(at);o.stop(at+.8)}
+        }
         else if(isVehicle){for(let t=.4;t<duration;t+=1.8){const at=t0+t,o=ctx.createOscillator(),e=ctx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(62,at);o.frequency.linearRampToValueAtTime(118,at+.8);o.frequency.linearRampToValueAtTime(75,at+1.3);e.gain.setValueAtTime(.0001,at);e.gain.linearRampToValueAtTime(.045,at+.15);e.gain.exponentialRampToValueAtTime(.0001,at+1.35);o.connect(e);e.connect(master);o.start(at);o.stop(at+1.4)}}
         else if(isNature){addNoise(t0+.1,Math.max(1,duration-.15),420,.045)}
         else {for(let t=1.1;t<duration;t+=2.9)addNoise(t0+t,.65,950,.035)}
@@ -2387,14 +2603,17 @@ async function mediaGenerateVideo(){
   // Create/resume AudioContext immediately inside the click gesture so browsers permit recording audio.
   mediaAudioRig=initProceduralAudioRig(prompt);
   let mediaResearch;try{mediaResearch=await researchCreativePrompt(prompt,'video')}catch(e){mediaResearch={detail:'Reference lookup unavailable: '+e.message,references:[]};renderMediaResearch({status:'Lookup unavailable',detail:mediaResearch.detail,references:[]});recordVerification('Video prompt research',prompt,'warning',mediaResearch.detail,[])}
+  mediaThinkBeforeRender(prompt,'video',mediaResearch);
   mediaGenerateImageLocal();
   const fps=Math.max(12,Math.min(60,Number($('mediaFrameRate')?.value)||24));
   const [sourceW,sourceH]=mediaDimensions();
-  const maxVideoSide=fps>=50?640:fps>=30?800:960;
+  const maxVideoSide=fps>=50?640:fps>=30?720:fps>=24?800:640;
   const scale=Math.min(1,maxVideoSide/Math.max(sourceW,sourceH));
   const videoCanvas=document.createElement('canvas');videoCanvas.width=Math.max(320,Math.round(sourceW*scale));videoCanvas.height=Math.max(320,Math.round(sourceH*scale));
-  let stream=null,manualTrack=null;
-  try{stream=videoCanvas.captureStream(0);manualTrack=stream.getVideoTracks()[0];if(!manualTrack||typeof manualTrack.requestFrame!=='function'){stream.getTracks().forEach(t=>t.stop());stream=videoCanvas.captureStream(fps);manualTrack=null;}}catch(e){stream=videoCanvas.captureStream(fps);manualTrack=null;}
+  // Use the browser's timestamped capture clock rather than requestFrame(0).
+  // Some Chromium builds can assign duplicate timestamps to manually requested frames,
+  // which makes otherwise valid WebM clips awkward for external decoders.
+  let stream=videoCanvas.captureStream(fps),manualTrack=null;
   let audioActive=false;
   if(mediaAudioRig){try{await mediaAudioRig.ready;mediaAudioRig.start();const audioTrack=mediaAudioRig.destination.stream.getAudioTracks()[0];if(audioTrack){stream.addTrack(audioTrack);audioActive=true}}catch(e){$('mediaOutput').textContent='Audio could not be enabled in this browser; the video will be recorded silently. '+e.message}}
   let mimeCandidates=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm;codecs=vp9','video/webm'];
@@ -2438,7 +2657,7 @@ function exportKnowledge(){exportFile('hailgpt-knowledge.json',{format:'hailgpt-
 function importKnowledge(file){const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result),entries=Array.isArray(data)?data:data.entries;if(!Array.isArray(entries))throw Error('format');let added=0;for(const e of entries){if(typeof e.title==='string'&&typeof e.content==='string'&&e.title.trim()&&e.content.trim()){learned.push({id:'u'+uid(),title:e.title.slice(0,90),category:String(e.category||'General').slice(0,40),tags:Array.isArray(e.tags)?e.tags.map(String).slice(0,30):[],content:e.content.slice(0,12000)});added++}}save(LEARNED_KEY,learned);renderLibrary();render();alert('Imported '+added+' knowledge entries.')}catch{alert('That file is not a valid HailGPT knowledge pack.')}};reader.readAsText(file)}
 $('chatForm').addEventListener('submit',e=>{e.preventDefault();send()});$('prompt').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,145)+'px'});$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}});
 $('openCodeLab').onclick=openCodeLab;document.querySelectorAll('[data-media-prompt]').forEach(b=>b.onclick=()=>{$('mediaPrompt').value=b.dataset.mediaPrompt;mediaVariation=0;mediaGenerateImage()});$('mediaVariationBtn').onclick=()=>{mediaVariation++;mediaGenerateImage()};$('mediaStudioBtn').onclick=openMediaStudio;$('enhanceMediaPromptBtn').onclick=mediaEnhancePrompt;$('generateImageBtn').onclick=mediaGenerateImage;$('generateVideoBtn').onclick=mediaGenerateVideo;$('stopVideoBtn').onclick=stopMediaRecording;$('downloadImageBtn').onclick=mediaDownloadImage;$('downloadVideoBtn').onclick=mediaDownloadVideo;$('saveGeneratedMediaBtn').onclick=saveGeneratedMedia;$('mediaAudioVolume')?.addEventListener('input',e=>{if($('mediaAudioVolumeValue'))$('mediaAudioVolumeValue').textContent=e.target.value+'%'});$('downloadAllFilesBtn')?.addEventListener('click',exportProject);$('mediaRatio').onchange=()=>{if($('mediaCanvas').width)mediaGenerateImage()};$('mediaQuality').onchange=()=>{if($('mediaCanvas').width)mediaGenerateImage()};$('mediaStyle').onchange=()=>{if($('mediaCanvas').width)mediaGenerateImage()};function updateMediaBrief(){const p=$('mediaPrompt').value.trim();const out=p?mediaPromptSummary(p,$('mediaStyle').value):'Type a description to see how HailGPT interprets it.';$('mediaOutput').textContent=out+'\n\nSelect Create image to render this interpretation.';if($('mediaBrief'))$('mediaBrief').textContent=out.replace('HAILGPT PROMPT BREAKDOWN\n','')}
-$('mediaPrompt').addEventListener('input',()=>{mediaLastBlueprint=null;mediaLastResearch=null;updateMediaBrief()});['mediaStyle','mediaDimension','mediaComposition','mediaLighting','mediaNegativePrompt','mediaLens','mediaAtmosphere','mediaMotionStrength','mediaFrameRate','mediaMotionPreset','mediaAudioPreset','mediaAudioVolume','mediaSoundEffects'].forEach(id=>$(id)?.addEventListener('input',updateMediaBrief));$('mediaMotionStrength')?.addEventListener('input',e=>{if($('mediaMotionValue'))$('mediaMotionValue').textContent=e.target.value+'%'});['mediaDimension','mediaComposition','mediaLighting','mediaLens','mediaAtmosphere'].forEach(id=>$(id)?.addEventListener('change',()=>{updateMediaBrief();if($('mediaCanvas').width)mediaGenerateImage()}));$('assetsBtn').onclick=openAssetManager;$('renameChatBtn').onclick=renameChat;$('renameChatTop').onclick=renameChat;$('renameProjectBtn').onclick=renameProject;$('renameFileBtn').onclick=renameProjectFile;$('importProjectAssetsBtn').onclick=()=>{openAssetManager();$('assetPicker').click()};$('inspectAssetsBtn').onclick=openAssetManager;$('chooseAssetsBtn').onclick=()=>$('assetPicker').click();$('assetPicker').onchange=async e=>{await importAssetFiles(e.target.files,false);e.target.value=''};$('chatFilePicker').onchange=async e=>{await importAssetFiles(e.target.files,true);e.target.value=''};$('attachChatBtn').onclick=()=>$('chatFilePicker').click();$('exportAssetManifest').onclick=exportAssetManifest;const dz=$('assetDropZone');['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('dragover')}));['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('dragover')}));dz.addEventListener('drop',e=>importAssetFiles(e.dataTransfer.files,false));$('codeLanguage').onchange=()=>{if(Object.keys(projectFiles).length>1&&$('codeLanguage').value!=='html'){$('codeDiagnostics').textContent='This project contains HTML, CSS, and JavaScript files. Choose HTML / CSS / JS to keep editing the project, or reset to start a single-file language sample.';return}syncCodeLabel()};$('generateCode').onclick=buildCode;$('planTask').onclick=planCurrentTask;$('reviewProject').onclick=reviewProject;$('autoFixProject').onclick=autoFixProject;$('projectFileSelect').onchange=e=>switchProjectFile(e.target.value);$('codeEditor').addEventListener('input',()=>{if(Object.prototype.hasOwnProperty.call(projectFiles,currentProjectFile))saveActiveFile();});$('checkCode').onclick=checkActiveFile;$('previewCode').onclick=previewCode;$('downloadProject').onclick=exportProject;$('copyCode').onclick=async()=>{saveActiveFile();const code=$('codeEditor').value;try{await navigator.clipboard.writeText(code);$('codeDiagnostics').textContent='Copied '+(currentProjectFile||'code')+' to clipboard.'}catch{$('codeEditor').focus();$('codeEditor').select();$('codeDiagnostics').textContent='Clipboard permission was unavailable. The code is selected; press Ctrl+C or Copy from your device.'}};$('resetCode').onclick=()=>{if(Object.keys(projectFiles).length>1){if(!confirm('Reset the current project to its original generated files?'))return;buildProjectFiles($('codeTask').value.trim()||'Create a modern landing page')}else{$('codeEditor').value=codeStarter($('codeLanguage').value,'');$('codeDiagnostics').textContent='Starter reset.';syncCodeLabel()}};$('downloadCode').onclick=()=>{saveActiveFile();const lang=$('codeLanguage').value,name=currentProjectFile||'main.'+CODE_LANGS[lang].ext,blob=new Blob([$('codeEditor').value],{type:lang==='html'?'text/html':lang==='css'?'text/css':'text/plain'});downloadBlob(blob,name)};
+$('mediaPrompt').addEventListener('input',()=>{mediaLastBlueprint=null;mediaLastResearch=null;mediaLastPlan=null;if($('mediaThinkState'))$('mediaThinkState').textContent='Prompt changed · re-plan on render';if($('mediaThinkGrid'))$('mediaThinkGrid').innerHTML='<div class="media-think-cell"><strong>SUBJECT</strong><span>Plan refreshes before rendering.</span></div>';if($('mediaThinkTimeline'))$('mediaThinkTimeline').innerHTML='';updateMediaBrief()});['mediaStyle','mediaDimension','mediaComposition','mediaLighting','mediaNegativePrompt','mediaLens','mediaAtmosphere','mediaMotionStrength','mediaFrameRate','mediaMotionPreset','mediaAudioPreset','mediaAudioVolume','mediaSoundEffects'].forEach(id=>$(id)?.addEventListener('input',()=>{if(mediaLastPlan){mediaLastPlan=null;if($('mediaThinkState'))$('mediaThinkState').textContent='Settings changed · plan refreshes on render'} }));$('mediaMotionStrength')?.addEventListener('input',e=>{if($('mediaMotionValue'))$('mediaMotionValue').textContent=e.target.value+'%'});['mediaDimension','mediaComposition','mediaLighting','mediaLens','mediaAtmosphere'].forEach(id=>$(id)?.addEventListener('change',()=>{updateMediaBrief();if($('mediaCanvas').width)mediaGenerateImage()}));$('assetsBtn').onclick=openAssetManager;$('renameChatBtn').onclick=renameChat;$('renameChatTop').onclick=renameChat;$('renameProjectBtn').onclick=renameProject;$('renameFileBtn').onclick=renameProjectFile;$('importProjectAssetsBtn').onclick=()=>{openAssetManager();$('assetPicker').click()};$('inspectAssetsBtn').onclick=openAssetManager;$('chooseAssetsBtn').onclick=()=>$('assetPicker').click();$('assetPicker').onchange=async e=>{await importAssetFiles(e.target.files,false);e.target.value=''};$('chatFilePicker').onchange=async e=>{await importAssetFiles(e.target.files,true);e.target.value=''};$('attachChatBtn').onclick=()=>$('chatFilePicker').click();$('exportAssetManifest').onclick=exportAssetManifest;const dz=$('assetDropZone');['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('dragover')}));['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('dragover')}));dz.addEventListener('drop',e=>importAssetFiles(e.dataTransfer.files,false));$('codeLanguage').onchange=()=>{if(Object.keys(projectFiles).length>1&&$('codeLanguage').value!=='html'){$('codeDiagnostics').textContent='This project contains HTML, CSS, and JavaScript files. Choose HTML / CSS / JS to keep editing the project, or reset to start a single-file language sample.';return}syncCodeLabel()};$('generateCode').onclick=buildCode;$('planTask').onclick=planCurrentTask;$('reviewProject').onclick=reviewProject;$('autoFixProject').onclick=autoFixProject;$('projectFileSelect').onchange=e=>switchProjectFile(e.target.value);$('codeEditor').addEventListener('input',()=>{if(Object.prototype.hasOwnProperty.call(projectFiles,currentProjectFile))saveActiveFile();});$('checkCode').onclick=checkActiveFile;$('previewCode').onclick=previewCode;$('downloadProject').onclick=exportProject;$('copyCode').onclick=async()=>{saveActiveFile();const code=$('codeEditor').value;try{await navigator.clipboard.writeText(code);$('codeDiagnostics').textContent='Copied '+(currentProjectFile||'code')+' to clipboard.'}catch{$('codeEditor').focus();$('codeEditor').select();$('codeDiagnostics').textContent='Clipboard permission was unavailable. The code is selected; press Ctrl+C or Copy from your device.'}};$('resetCode').onclick=()=>{if(Object.keys(projectFiles).length>1){if(!confirm('Reset the current project to its original generated files?'))return;buildProjectFiles($('codeTask').value.trim()||'Create a modern landing page')}else{$('codeEditor').value=codeStarter($('codeLanguage').value,'');$('codeDiagnostics').textContent='Starter reset.';syncCodeLabel()}};$('downloadCode').onclick=()=>{saveActiveFile();const lang=$('codeLanguage').value,name=currentProjectFile||'main.'+CODE_LANGS[lang].ext,blob=new Blob([$('codeEditor').value],{type:lang==='html'?'text/html':lang==='css'?'text/css':'text/plain'});downloadBlob(blob,name)};
 $('verificationBtn').onclick=()=>{renderVerificationLog();$('verificationResult').classList.add('hidden');openOverlay('verificationOverlay')};$('verifyQuestionBtn').onclick=async()=>{const q=$('verificationQuestion').value.trim();if(!q){$('verificationResult').classList.remove('hidden');showVerificationResult('Enter a question','Waiting','Type a factual question to search public sources.');return}const btn=$('verifyQuestionBtn');btn.disabled=true;btn.textContent='Searching…';try{const r=await Promise.race([searchPublicKnowledge(q),new Promise(resolve=>setTimeout(()=>resolve({error:'Public reference search took too long. Try again or check your connection.'}),16000))]);if(r&&!r.error){const detail=(r.capitalCheck?.capital?'Wikidata structured claim: capital of '+r.capitalCheck.country+' = '+r.capitalCheck.capital+'.\n':'')+(r.extracts||[]).map(x=>x.title+': '+x.extract.slice(0,650)).join('\n\n')||r.text||'Reference data found.';showVerificationResult('Reference check complete',r.capitalCheck?.verified?'Claim verified':'Sources found',detail,r.references||[]);recordVerification('Manual fact check',q,r.capitalCheck?.verified?'passed':'reference lookup',detail,r.references||[])}else{showVerificationResult('No source found','Unavailable',r?.error||'No public reference matched.',r?.references||[]);recordVerification('Manual fact check',q,'failed',r?.error||'No public reference matched.',r?.references||[])}renderVerificationLog()}catch(e){showVerificationResult('Search failed','Unavailable',e.message);recordVerification('Manual fact check',q,'failed',e.message,[])}finally{btn.disabled=false;btn.textContent='✓ Search and verify'}};$('exportVerificationBtn').onclick=()=>exportFile('hailgpt-verification-log.json',{format:'hailgpt-verification-v1',records:verificationRecords});$('clearVerificationBtn').onclick=()=>{if(confirm('Clear the verification log from this browser?')){verificationRecords=[];save(VERIFY_KEY,verificationRecords);renderVerificationLog();renderVerificationCount();$('verificationResult').classList.add('hidden')}};
 $('newChat').onclick=makeChat;$('deleteChatBtn').onclick=()=>deleteChat();$('deleteChatTop').onclick=()=>deleteChat();$('teachBtn').onclick=showTeach;$('saveFact').onclick=saveFact;$('knowledgeBtn').onclick=()=>{ $('knowledgeSearch').value='';renderLibrary();openOverlay('libraryOverlay')};$('topKnowledge').onclick=()=>{ $('knowledgeSearch').value='';renderLibrary();openOverlay('libraryOverlay')};$('libraryTeach').onclick=()=>{closeOverlay('libraryOverlay');showTeach()};$('knowledgeSearch').oninput=renderLibrary;$('exportKnowledge').onclick=exportKnowledge;$('importKnowledge').onclick=()=>$('importFile').click();$('importFile').onchange=e=>{if(e.target.files[0])importKnowledge(e.target.files[0]);e.target.value=''};
 $('exportChatBtn').onclick=()=>{const c=current();if(!c||!c.messages.length){alert('There is no conversation to export yet.');return}exportFile('hailgpt-conversation.txt',c.messages.map(m=>(m.role==='user'?'You':'HailGPT')+':\n'+m.content+(m.source?'\n'+m.source:'')).join('\n\n'))};$('themeBtn').onclick=()=>{document.body.classList.toggle('light');try{localStorage.setItem(THEME_KEY,document.body.classList.contains('light')?'light':'dark')}catch{}};$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeOverlay(b.dataset.close));document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeOverlay(o.id)}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.overlay.open').forEach(o=>closeOverlay(o.id));closeSidebar()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();makeChat()}if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='i'){e.preventDefault();openAssetManager()}});
